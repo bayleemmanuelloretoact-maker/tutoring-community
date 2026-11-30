@@ -3,23 +3,35 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $domain = config('app.school_email_domain');
+        $domain = explode(',', $domain)[0]; // use the first domain if there are several
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        User::create([
+            'name' => 'Admin',
+            'email' => 'admin' . $domain,
+            'role' => 'admin',
+            'password' => Hash::make('password'),
+        ]);
+
+        User::create([
+            'name' => 'Student One',
+            'email' => 'student1' . $domain,
+            'course' => 'BSIT',
+            'password' => Hash::make('password'),
+        ]);
+
+        User::create([
+            'name' => 'Student Two',
+            'email' => 'student2' . $domain,
+            'course' => 'BSCS',
+            'password' => Hash::make('password'),
         ]);
     }
 }

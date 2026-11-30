@@ -10,11 +10,19 @@
         </div>
 
         <!-- Email Address -->
-        <div class="mt-4">
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
+<div class="mt-4">
+    <x-input-label for="email" :value="__('School Email')" />
+    <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
+    <p class="text-sm text-gray-500 mt-1">Use your institutional email ({{ config('app.school_email_domain') }})</p>
+    <x-input-error :messages="$errors->get('email')" class="mt-2" />
+</div>
+
+        <!-- Course -->
+<div class="mt-4">
+    <x-input-label for="course" :value="__('Course / Program')" />
+    <x-text-input id="course" class="block mt-1 w-full" type="text" name="course" :value="old('course')" required />
+    <x-input-error :messages="$errors->get('course')" class="mt-2" />
+</div>
 
         <!-- Password -->
         <div class="mt-4">

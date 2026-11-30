@@ -28,24 +28,37 @@ class RegisteredUserController extends Controller
      *
      * @throws ValidationException
      */
+    
     public function store(Request $request): RedirectResponse
-    {
-        $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
-            'password' => ['required', 'confirmed', Rules\Password::defaults()],
-        ]);
+{
+    $domain = config('app.school_email_domain');
 
-        $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-        ]);
+    $request->validate([
+        'name' => ['required', 'string', 'max:255'],
+        'email' => [
+            'required', 'string', 'lowercase', 'email', 'max:255',
+            'unique:' . User::class,
+            'ends_with:' . $domain,
+        ],
+        'course' => ['required', 'string', 'max:100'],
+        'password' => ['required', 'confirmed', Rules\Password::defaults()],
+    ], [
+        'email.ends_with' => 'Only institutional emails (' . $domain . ') are allowed.',
+    ]);
 
-        event(new Registered($user));
+    $user = User::create([
+        'name' => $request->name,
+        'email' => $request->email,
+        'course' => $request->course,
+        'role' => 'student',
+        'password' => Hash::make($request->password),
+    ]);
 
-        Auth::login($user);
+    event(new Registered($user));
+    Auth::login($user);
 
-        return redirect(route('dashboard', absolute: false));
-    }
+    return redirect(route('dashboard', absolute: false));
+}
+
+    
 }

@@ -14,6 +14,8 @@ return [
     */
 
     'name' => env('APP_NAME', 'Laravel'),
+    
+    'school_email_domain' => env('SCHOOL_EMAIL_DOMAIN', '@plmun.edu.ph'),
 
     /*
     |--------------------------------------------------------------------------

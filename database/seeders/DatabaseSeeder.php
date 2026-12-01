@@ -9,7 +9,8 @@ use Illuminate\Support\Facades\Hash;
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
-    {
+    {   
+        $this->call(SubjectSeeder::class);
         $domain = config('app.school_email_domain');
         $domain = explode(',', $domain)[0]; // use the first domain if there are several
 

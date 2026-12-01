@@ -33,7 +33,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 @forelse ($sessions as $session)
-                    <div class="bg-white shadow-sm sm:rounded-lg p-5">
+                    <div class="bg-white shadow-sm sm:rounded-lg p-5 border-t-4 border-plmun-600 hover:shadow-md transition">">
                         <span class="text-xs font-semibold text-indigo-600">{{ $session->subject->name }}</span>
                         <h3 class="text-lg font-bold text-gray-900 mt-1">{{ $session->title }}</h3>
                         <p class="text-sm text-gray-600 mt-1">Host: {{ $session->host->name }}</p>

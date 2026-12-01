@@ -30,7 +30,7 @@
 
             <div class="space-y-4">
                 @forelse ($posts as $post)
-                    <div class="bg-white shadow-sm sm:rounded-lg p-5">
+                    <div class="bg-white shadow-sm sm:rounded-lg p-5 border-t-4 border-plmun-600 hover:shadow-md transition">
                         <span class="text-xs font-semibold px-2 py-1 bg-indigo-100 text-indigo-700 rounded">{{ $post->category }}</span>
                         <h3 class="text-lg font-bold text-gray-900 mt-2">
                             <a href="{{ route('posts.show', $post) }}" class="hover:underline">{{ $post->title }}</a>

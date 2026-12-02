@@ -18,6 +18,27 @@
                     By {{ $post->user->name }} ({{ $post->user->course }})
                     &middot; {{ $post->created_at->format('M d, Y g:i A') }}
                 </p>
+            
+               @if ($post->image)
+    <div x-data="{ open: false }">
+        {{-- Thumbnail --}}
+        <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}"
+             @click="open = true"
+             class="mt-4 w-full max-h-96 object-contain rounded-md border bg-gray-50 cursor-zoom-in">
+
+        {{-- Pop-up --}}
+        <div x-show="open" x-cloak x-transition.opacity
+             @keydown.escape.window="open = false"
+             @click="open = false"
+             class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+            <button type="button" @click="open = false"
+                    class="absolute top-4 right-4 text-white text-3xl leading-none" aria-label="Close">&times;</button>
+            <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}"
+                 @click.stop
+                 class="max-w-full max-h-full object-contain rounded-md shadow-2xl">
+        </div>
+    </div>
+@endif
 
                 <div class="mt-4 text-gray-800 whitespace-pre-line">{{ $post->body }}</div>
 

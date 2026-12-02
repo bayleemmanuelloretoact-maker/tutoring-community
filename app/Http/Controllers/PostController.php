@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Post;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class PostController extends Controller
 {
@@ -13,6 +14,7 @@ class PostController extends Controller
             'category' => ['required', 'in:' . implode(',', Post::CATEGORIES)],
             'title'    => ['required', 'string', 'max:150'],
             'body'     => ['required', 'string', 'max:5000'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 
@@ -58,6 +60,9 @@ class PostController extends Controller
         $data = $request->validate($this->rules());
         $data['user_id'] = auth()->id();
 
+        if ($request->hasFile('image')) {
+         $data['image'] = $request->file('image')->store('posts', 'public');
+}
         $post = Post::create($data);
 
         return redirect()->route('posts.show', $post)
@@ -87,7 +92,21 @@ class PostController extends Controller
     public function update(Request $request, Post $post)
     {
         $this->authorizeOwner($post);
-        $post->update($request->validate($this->rules()));
+        $data = $request->validate($this->rules());
+
+if ($request->hasFile('image')) {
+    if ($post->image) {
+        Storage::disk('public')->delete($post->image);
+    }
+    $data['image'] = $request->file('image')->store('posts', 'public');
+} elseif ($request->boolean('remove_image') && $post->image) {
+    Storage::disk('public')->delete($post->image);
+    $data['image'] = null;
+} else {
+    unset($data['image']);
+}
+
+$post->update($data);
 
         return redirect()->route('posts.show', $post)
             ->with('success', 'Post updated!');
@@ -97,6 +116,11 @@ class PostController extends Controller
     public function destroy(Post $post)
     {
         $this->authorizeOwner($post);
+
+if ($post->image) {
+    Storage::disk('public')->delete($post->image);
+}
+
         $post->delete();
 
         return redirect()->route('posts.index')

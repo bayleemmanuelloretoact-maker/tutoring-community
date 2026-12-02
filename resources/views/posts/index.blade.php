@@ -36,6 +36,26 @@
                             <a href="{{ route('posts.show', $post) }}" class="hover:underline">{{ $post->title }}</a>
                         </h3>
                         <p class="text-sm text-gray-600 mt-1">{{ \Illuminate\Support\Str::limit($post->body, 160) }}</p>
+
+                       @if ($post->image)
+    <div x-data="{ open: false }">
+        <img src="{{ asset('storage/' . $post->image) }}" alt=""
+             @click="open = true"
+             class="mt-3 w-full max-h-96 rounded-md object-contain bg-gray-50 border cursor-zoom-in">
+
+        <div x-show="open" x-cloak x-transition.opacity
+             @keydown.escape.window="open = false"
+             @click="open = false"
+             class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+            <button type="button" @click="open = false"
+                    class="absolute top-4 right-4 text-white text-3xl leading-none" aria-label="Close">&times;</button>
+            <img src="{{ asset('storage/' . $post->image) }}" alt=""
+                 @click.stop
+                 class="max-w-full max-h-full object-contain rounded-md shadow-2xl">
+        </div>
+    </div>
+@endif
+
                         <p class="text-xs text-gray-500 mt-3">
                             By {{ $post->user->name }} ({{ $post->user->course }})
                             &middot; {{ $post->created_at->diffForHumans() }}

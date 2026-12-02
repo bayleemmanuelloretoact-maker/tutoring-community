@@ -15,7 +15,7 @@ class Post extends Model
         'Lost and Found Item',
     ];
 
-    protected $fillable = ['user_id', 'category', 'title', 'body'];
+    protected $fillable = ['user_id', 'category', 'title', 'body', 'image'];
 
     public function user()
     {
